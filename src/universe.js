@@ -226,6 +226,7 @@ const CHAPTERS = {
   skills:       { focus: PLANET, dir: [-0.75, 0.15, -0.65], dist: 10, side: 0.45 },
   vision:       { pos: [-1.2, 3.9, 1.9], look: [-8, 2.0, -11] },
   contact:      { pos: [0, -1.2, 15], look: [0, 4.6, 0] },
+  why:          { pos: [-16, 12, 40], look: [-15, -10, -30] },
 };
 
 export function initUniverse({ canvas, onReady, onFail }) {
