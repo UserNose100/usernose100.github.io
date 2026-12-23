@@ -13,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="alternate" hreflang="ru" href="https://akylbekovmiras11.github.io/ru/">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -42,7 +41,7 @@
       </a>
       <p class="topbar__chapter" aria-hidden="true"><span id="chapterNum">01</span><span id="chapterName">Home</span></p>
       <div class="topbar__right">
-        <nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru">RU</a></nav>
+        <nav class="lang" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></nav>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
         <span class="menu-btn__label">Menu</span>
         <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
@@ -617,6 +616,8 @@
     </div>
   </dialog>
 
+  <script src="js/i18n-ru.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script src="assets/universe.min.js" defer></script>
 </body>
