@@ -220,6 +220,7 @@ const CHAPTERS = {
   about:        { focus: PLANET, dir: [0.55, 0.3, 0.8], dist: 8.2, side: 0.62 },
   journey:      { focus: RINGED, dir: [-0.35, -0.35, 1], dist: 30, side: 0.62 },
   education:    { focus: RINGED, dir: [0.5, 0.45, 0.75], dist: 8.5, side: 0.5 },
+  experience:   { focus: RINGED, dir: [-0.6, 0.3, 0.8], dist: 27, side: 0.72 },
   leadership:   { focus: BELT, dir: [0.15, 0.3, 1], dist: 24, side: 0.35 },
   projects:     { focus: GIANT, dir: [-0.45, 0.1, 1], dist: 78, side: 0.75 },
   achievements: { focus: GIANT, dir: [0.35, 0.45, 0.8], dist: 60, side: 0.7 },

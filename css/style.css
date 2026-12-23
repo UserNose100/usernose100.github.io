@@ -438,3 +438,7 @@ main, .topbar, .sidenav, .menu { position: relative; z-index: 2; }
 .why__card p { color: var(--c-muted); margin: 0; }
 .why__close { max-width: 640px; margin-top: 40px; font-size: 18px; color: var(--c-text); border-left: 1px solid var(--c-blue); padding-left: 16px; }
 @media (max-width: 860px) { .why__grid { grid-template-columns: 1fr; } }
+
+/* Experience */
+.role__about { color: var(--c-muted); margin: 14px 0 0; }
+.role__hours { font-family: var(--display); font-size: 13px; letter-spacing: .04em; color: var(--c-text); margin: 16px 0 0; }
