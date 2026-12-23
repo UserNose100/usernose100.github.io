@@ -12,3 +12,4 @@ Personal portfolio site. Static files, served by GitHub Pages; no build step is 
   `npm i three esbuild && npx esbuild src/entry.js --bundle --minify --format=iife --target=es2019 --outfile=assets/universe.min.js`
 
 Without WebGL the page falls back to a static sky; with "reduce motion" turned on, animation stops.
+- `CNAME` — custom domain (mirastellar.pro) for GitHub Pages; do not delete
