@@ -404,3 +404,6 @@ main, .topbar, .sidenav, .menu { position: relative; z-index: 2; }
   .edu, .skills { grid-template-columns: 1fr; }
   .menu__list a { font-size: clamp(28px, 8vw, 40px); }
 }
+
+.contact__email { display: inline-block; margin-top: 28px; font-family: var(--display); font-size: clamp(20px, 2.6vw, 32px); letter-spacing: -0.01em; text-decoration: none; border-bottom: 1px solid rgba(237,242,255,.25); padding-bottom: 4px; transition: border-color .2s ease, color .2s ease; word-break: break-all; }
+.contact__email:hover { color: #c9d3ff; border-color: var(--c-blue); }
