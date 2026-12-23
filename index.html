@@ -3,332 +3,554 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05060f">
-  <title>Miras Akylbekov — Student Leader, Volunteer, Olympiad Winner</title>
-  <meta name="description" content="Portfolio of Miras Akylbekov from Bishkek, Kyrgyzstan: Best Student of School No. 100, school Vice President, co-founder of World Talk Community and volunteer leader.">
-  <meta property="og:title" content="Miras Akylbekov — Portfolio">
-  <meta property="og:description" content="Student leader, volunteer and olympiad winner from Bishkek, Kyrgyzstan.">
+  <meta name="theme-color" content="#020309">
+  <title>INTERSTELLAR — Miras Akylbekov · Beyond the Horizon</title>
+  <meta name="description" content="Miras Akylbekov, a student from Bishkek, Kyrgyzstan, interested in technology, business and entrepreneurship. Projects, leadership, achievements and the journey so far.">
+  <meta property="og:title" content="INTERSTELLAR — Miras Akylbekov">
+  <meta property="og:description" content="Exploring ideas. Building possibilities. Creating the future.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2305060f'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23f2c46d'>M</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23020309'/><circle cx='32' cy='32' r='14' fill='%235278FF'/><ellipse cx='32' cy='32' rx='24' ry='7' fill='none' stroke='%23EDF2FF' stroke-width='3' transform='rotate(-20 32 32)'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav__inner">
-      <a href="#top" class="logo" aria-label="Miras Akylbekov, home">MIRAS<span>.</span></a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-        <span></span><span></span>
+  <!-- Loader -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <div class="loader__orbit" aria-hidden="true"><span></span></div>
+      <p class="loader__text">Initializing the universe</p>
+      <div class="loader__bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <!-- 3D universe (fixed, behind the page) -->
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="fallback-sky" aria-hidden="true"><div class="fallback-planet"></div></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#home" class="brand" aria-label="Interstellar, back to start">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#5278FF"/><ellipse cx="16" cy="16" rx="13" ry="4" fill="none" stroke="#EDF2FF" stroke-width="1.6" transform="rotate(-20 16 16)"/></svg>
+        <span>INTERSTELLAR</span>
+      </a>
+      <p class="topbar__chapter" aria-hidden="true"><span id="chapterNum">01</span><span id="chapterName">Home</span></p>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+        <span class="menu-btn__label">Menu</span>
+        <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
       </button>
-      <nav id="menu" class="nav__links" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#awards">Awards</a>
-        <a href="#projects">Projects</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#volunteering">Volunteering</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact" class="nav__cta">Contact</a>
-      </nav>
     </div>
   </header>
 
+  <!-- Full-screen menu -->
+  <nav class="menu" id="menu" aria-label="Sections" hidden>
+    <ol class="menu__list">
+      <li><a href="#home"><span>01</span>Home</a></li>
+      <li><a href="#about"><span>02</span>About</a></li>
+      <li><a href="#journey"><span>03</span>Journey</a></li>
+      <li><a href="#education"><span>04</span>Education</a></li>
+      <li><a href="#leadership"><span>05</span>Leadership</a></li>
+      <li><a href="#projects"><span>06</span>Projects</a></li>
+      <li><a href="#achievements"><span>07</span>Achievements</a></li>
+      <li><a href="#skills"><span>08</span>Skills</a></li>
+      <li><a href="#contact"><span>09</span>Contact</a></li>
+    </ol>
+    <p class="menu__foot">Bishkek, Kyrgyzstan · Exploring ideas. Building possibilities. Creating the future.</p>
+  </nav>
+
+  <!-- Side navigation (desktop) -->
+  <nav class="sidenav" aria-label="Chapters">
+    <ol>
+      <li><a href="#home" data-label="Home"><span class="sr">Home</span></a></li>
+      <li><a href="#about" data-label="About"><span class="sr">About</span></a></li>
+      <li><a href="#journey" data-label="Journey"><span class="sr">Journey</span></a></li>
+      <li><a href="#education" data-label="Education"><span class="sr">Education</span></a></li>
+      <li><a href="#leadership" data-label="Leadership"><span class="sr">Leadership</span></a></li>
+      <li><a href="#projects" data-label="Projects"><span class="sr">Projects</span></a></li>
+      <li><a href="#achievements" data-label="Achievements"><span class="sr">Achievements</span></a></li>
+      <li><a href="#skills" data-label="Skills"><span class="sr">Skills</span></a></li>
+      <li><a href="#vision" data-label="Vision"><span class="sr">Vision</span></a></li>
+      <li><a href="#contact" data-label="Contact"><span class="sr">Contact</span></a></li>
+    </ol>
+  </nav>
+
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="wrap hero__grid">
+
+    <!-- 01 HOME -->
+    <section class="chapter hero" id="home" data-name="Home" data-num="01">
+      <div class="wrap">
         <div class="hero__text">
-          <p class="eyebrow">Future business major · Bishkek, Kyrgyzstan</p>
-          <h1>Miras<br>Akylbekov</h1>
-          <p class="lead">Best Student of a 3,600-student school, Deputy Minister of Education at FLA, and the founder of <strong>Kalkan</strong>, an anti-scam tool for Kyrgyzstan. I bring people together around ideas and turn them into projects, events and real help for families in need.</p>
-          <div class="hero__actions">
-            <a href="#awards" class="btn btn--primary">See achievements</a>
-            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          <p class="kicker reveal"><span class="kicker__dot"></span>Interstellar · Personal universe</p>
+          <h1 class="hero__title">
+            <span class="hero__name reveal">Miras Akylbekov</span>
+            <span class="hero__headline reveal">
+              <span class="line">Beyond</span>
+              <span class="line">the <em>horizon</em></span>
+            </span>
+          </h1>
+          <p class="hero__lead reveal">Exploring ideas. Building possibilities. Creating the future.</p>
+          <p class="hero__desc reveal">A student from Bishkek, Kyrgyzstan, interested in technology, business and entrepreneurship.</p>
+          <div class="hero__cta reveal">
+            <a href="#journey" class="btn btn--primary magnetic">Explore my journey
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#projects" class="btn btn--ghost magnetic">View my projects</a>
           </div>
         </div>
-        <div class="scene" id="scene" role="img" aria-label="Interactive 3D globe centred on Bishkek, with achievements orbiting it. Drag to rotate, click an achievement to jump to it.">
-          <div class="scene__fallback" aria-hidden="true">M</div>
-          <p class="scene__hint" aria-hidden="true">Drag to rotate · click an orbit</p>
+        <div class="hero__coords reveal" aria-hidden="true">
+          <span>42.87° N · 74.59° E</span>
+          <span>Origin: Bishkek</span>
         </div>
       </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span></a>
+    </section>
 
+    <!-- 02 ABOUT -->
+    <section class="chapter" id="about" data-name="About" data-num="02">
       <div class="wrap">
-        <dl class="stats">
-          <div class="stat"><dt>Best Student</dt><dd><span data-count="3600">3,600</span>+</dd><p>students in school No.&nbsp;100</p></div>
-          <div class="stat"><dt>Olympiads</dt><dd><span data-count="3">3</span>×</dd><p>first places in History &amp; English</p></div>
-          <div class="stat"><dt>Events</dt><dd><span data-count="1000">1,000</span>+</dd><p>attendees at school events I organized</p></div>
-          <div class="stat"><dt>Fundraising</dt><dd>$<span data-count="600">600</span>+</dd><p>raised for families in need</p></div>
+        <header class="chapter__head reveal">
+          <p class="chapter__num">02 — About</p>
+          <h2>A curious mind <em>in motion</em></h2>
+        </header>
+        <div class="about">
+          <div class="about__text reveal">
+            <p class="big">I'm Miras, a senior at B.&nbsp;Sarnogoyev Senior School No.&nbsp;100 in Bishkek. I like to ask questions, explore ideas I don't understand yet, and turn the good ones into something real.</p>
+            <p>History and English are where I've competed and won. Technology and business are where I'm building: a tool that helps people in Kyrgyzstan recognise scam messages, a physics and engineering hackathon for school students, and a new geometry textbook I'm co-writing.</p>
+            <p>Most of what I do happens with other people: in my school's student leadership, in FLA's student government, in a youth discussion community I co-founded, and in five volunteer organisations.</p>
+          </div>
+          <dl class="about__facts reveal">
+            <div><dt>Based in</dt><dd>Bishkek, Kyrgyzstan</dd></div>
+            <div><dt>Interests</dt><dd>Technology · Business · Entrepreneurship · History</dd></div>
+            <div><dt>Languages</dt><dd>Kyrgyz · Russian · English</dd></div>
+            <div><dt>Next orbit</dt><dd>Business studies in Asia or the US</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 JOURNEY -->
+    <section class="chapter" id="journey" data-name="Journey" data-num="03">
+      <div class="wrap">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">03 — Journey</p>
+          <h2>A constellation <em>of milestones</em></h2>
+          <p class="chapter__intro">Every star is a step. Bright ones are done, pulsing ones are happening now, and outlined ones are still ahead.</p>
+        </header>
+        <div class="legend reveal" aria-hidden="true">
+          <span><i class="st st--done"></i>Completed</span>
+          <span><i class="st st--now"></i>Current</span>
+          <span><i class="st st--next"></i>Planned</span>
+        </div>
+        <ol class="constellation">
+          <li class="star done reveal">
+            <span class="star__date">2024</span>
+            <h3>1st place, MIT “Kelechek” Olympiad</h3>
+            <p>History competition, 50+ participants.</p>
+            <span class="status">Completed</span>
+          </li>
+          <li class="star done reveal">
+            <span class="star__date">2024 – 2025</span>
+            <h3>School Olympiads, two years in a row</h3>
+            <p>1st place in History and English.</p>
+            <span class="status">Completed</span>
+          </li>
+          <li class="star now reveal">
+            <span class="star__date">Nov 2024 – now</span>
+            <h3>Vice President of School No. 100</h3>
+            <p>Student activities, 10+ events, initiatives for orphanages and homes for the elderly.</p>
+            <span class="status">Current</span>
+          </li>
+          <li class="star done reveal">
+            <span class="star__date">Jun – Aug 2025</span>
+            <h3>Intern, MAERE CORP LLC</h3>
+            <p>Digital services tester in an international company.</p>
+            <span class="status">Completed</span>
+          </li>
+          <li class="star now reveal">
+            <span class="star__date">Aug 2025 – now</span>
+            <h3>Co-founded World Talk Community</h3>
+            <p>English-language discussions on global issues for teenagers.</p>
+            <span class="status">Current</span>
+          </li>
+          <li class="star done reveal">
+            <span class="star__date">Sep 2025 – Mar 2026</span>
+            <h3>Best Student of School No. 100</h3>
+            <p>Out of 3,600+ students.</p>
+            <span class="status">Completed</span>
+          </li>
+          <li class="star now reveal">
+            <span class="star__date">Since late 2025</span>
+            <h3>Five volunteer organisations</h3>
+            <p>Light Bringers, ECHO, Brightful Education, AI4Teachers, Next Generation.</p>
+            <span class="status">Current</span>
+          </li>
+          <li class="star done reveal">
+            <span class="star__date">2026</span>
+            <h3>Intern, Finance Stab</h3>
+            <p>Accounting support in 1C.</p>
+            <span class="status">Completed</span>
+          </li>
+          <li class="star now reveal">
+            <span class="star__date">Now</span>
+            <h3>Deputy Minister of Education, FLA</h3>
+            <p>Launched physics and chemistry clubs; runs the opportunities feed.</p>
+            <span class="status">Current</span>
+          </li>
+          <li class="star now reveal">
+            <span class="star__date">Now</span>
+            <h3>Building Kalkan · Co-writing a textbook</h3>
+            <p>An anti-scam tool and a Grade 7 geometry textbook, both in progress.</p>
+            <span class="status">Current</span>
+          </li>
+          <li class="star next reveal">
+            <span class="star__date">Feb – Mar 2027</span>
+            <h3>Resonance Hackathon</h3>
+            <p>A physics and engineering hackathon I'm organizing.</p>
+            <span class="status">Planned</span>
+          </li>
+          <li class="star next reveal">
+            <span class="star__date">Next</span>
+            <h3>Business studies abroad</h3>
+            <p>Applying to universities in Asia and the US.</p>
+            <span class="status">Planned</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 EDUCATION -->
+    <section class="chapter" id="education" data-name="Education" data-num="04">
+      <div class="wrap">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">04 — Education</p>
+          <h2>Where I <em>learn</em></h2>
+        </header>
+        <div class="edu">
+          <article class="edu__main reveal">
+            <p class="tag">Senior student · Current</p>
+            <h3>B. Sarnogoyev Senior School No. 100</h3>
+            <p class="edu__place">Bishkek, Kyrgyzstan · 3,600+ students</p>
+            <p>Named Best Student of the school for 2025–2026 for olympiad results, projects and competitions, and for active part in school life. Strongest subjects: History and English.</p>
+          </article>
+          <article class="edu__side reveal">
+            <p class="tag">Academy · Current</p>
+            <h3>FLA</h3>
+            <p>Part of the academy's student government as Deputy Minister of Education.</p>
+          </article>
+          <article class="edu__side reveal">
+            <p class="tag">Courses · Completed</p>
+            <h3>Debate, Emotional Intelligence, Public Speaking</h3>
+            <p>Three courses of 3–4 weeks each.</p>
+          </article>
+          <article class="edu__side edu__side--next reveal">
+            <p class="tag">Next · Applying</p>
+            <h3>Business major</h3>
+            <p>Applying to universities in Asia and the US.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 LEADERSHIP -->
+    <section class="chapter" id="leadership" data-name="Leadership" data-num="05">
+      <div class="wrap">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">05 — Leadership &amp; initiatives</p>
+          <h2>Leading <em>with people</em></h2>
+        </header>
+
+        <div class="roles">
+          <article class="role reveal">
+            <div class="role__head">
+              <p class="tag">Current</p>
+              <h3>Deputy Minister of Education</h3>
+              <p class="role__org">FLA · student government</p>
+            </div>
+            <ul class="role__list">
+              <li><b>Physics and chemistry clubs.</b> Found the teachers and launched the clubs; they now run with 10+ students.</li>
+              <li><b>Opportunities feed.</b> I pick and post international programs, competitions and olympiads in the FLA Telegram group, each with checked deadlines, costs, conditions and official links.</li>
+              <li><b>Every poster.</b> Took part in all of the ministry's posters, from idea and design to printing and putting them up.</li>
+              <li><b>Growing the community.</b> Designed a branded QR code and invitation posters for the academy's Telegram group.</li>
+            </ul>
+          </article>
+
+          <article class="role reveal">
+            <div class="role__head">
+              <p class="tag">Nov 2024 – now</p>
+              <h3>Vice President</h3>
+              <p class="role__org">B. Sarnogoyev Senior School No. 100</p>
+            </div>
+            <ul class="role__list">
+              <li><b>10+ school events</b> with over 1,000 attendees in total.</li>
+              <li><b>Initiatives</b> supporting orphanages and homes for the elderly.</li>
+              <li><b>Student life</b>: reports, coordination and day-to-day organisation.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">Volunteering</h3>
+        <ul class="orbitals">
+          <li class="orbital reveal">
+            <p class="orbital__role">Coordinator · Oct 2025 – now</p>
+            <h4>Light Bringers</h4>
+            <p>Lead a 20-person sponsorship team. Raised $100+ toward the organisation's $1,000+ total; helped run events with 100+ attendees.</p>
+          </li>
+          <li class="orbital reveal">
+            <p class="orbital__role">Concept Developer · Dec 2025 – now</p>
+            <h4>Next Generation</h4>
+            <p>A 2,000+ volunteer community. Organised gaming and sports tournaments that raised $500+ for low-income families.</p>
+          </li>
+          <li class="orbital reveal">
+            <p class="orbital__role">Curator · 2025 – now</p>
+            <h4>ECHO</h4>
+            <p>Psychological support for children. Brought in 50+ volunteers, including from other countries.</p>
+          </li>
+          <li class="orbital reveal">
+            <p class="orbital__role">Instructor · 2025 – now</p>
+            <h4>Brightful Education</h4>
+            <p>10+ online world history lessons for children from underprivileged families.</p>
+          </li>
+          <li class="orbital reveal">
+            <p class="orbital__role">Speaker · Nov 2025 – now</p>
+            <h4>AI4Teachers</h4>
+            <p>5+ seminars for school teachers on using AI in their lessons and work.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 PROJECTS -->
+    <section class="chapter" id="projects" data-name="Projects" data-num="06">
+      <div class="wrap">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">06 — Projects</p>
+          <h2>Worlds <em>I'm building</em></h2>
+        </header>
+
+        <div class="gallery">
+          <article class="proj proj--kalkan reveal">
+            <div class="proj__art" aria-hidden="true">
+              <svg viewBox="0 0 200 200"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14467f"/><stop offset="1" stop-color="#052d54"/></linearGradient></defs><path d="M100 18c22 13 45 18 70 18v64c0 47-32 78-70 95-38-17-70-48-70-95V36c25 0 48-5 70-18z" fill="url(#kg)" stroke="#eeb44b" stroke-width="4"/><circle cx="100" cy="100" r="22" fill="#e4572e" stroke="#eeb44b" stroke-width="4"/><path d="M95 80v40M105 80v40M80 95h40M80 105h40" stroke="#eeb44b" stroke-width="3"/></svg>
+            </div>
+            <div class="proj__body">
+              <p class="tag">Founder · In development</p>
+              <h3>Kalkan</h3>
+              <p class="proj__lead">Check before you send.</p>
+              <p>An anti-fraud tool for Kyrgyzstan, in Kyrgyz, Russian and English. Paste a suspicious message and Kalkan shows which pressure tricks a scammer is using, and what to do next.</p>
+              <button class="btn btn--ghost btn--sm" data-open="dlg-kalkan">Open project</button>
+            </div>
+          </article>
+
+          <article class="proj proj--resonance reveal">
+            <div class="proj__art" aria-hidden="true">
+              <svg viewBox="0 0 200 120" class="wave"><path d="M0 60 Q 25 10 50 60 T 100 60 T 150 60 T 200 60" fill="none" stroke="#7867FF" stroke-width="4" stroke-linecap="round"/><path d="M0 60 Q 25 110 50 60 T 100 60 T 150 60 T 200 60" fill="none" stroke="#EDF2FF" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+            </div>
+            <div class="proj__body">
+              <p class="tag">Organizer · Planned, Feb–Mar 2027</p>
+              <h3>Resonance</h3>
+              <p class="proj__lead">Physics and engineering in one day.</p>
+              <p>A hackathon where school teams solve real engineering problems with physics and defend them in front of a jury.</p>
+              <button class="btn btn--ghost btn--sm" data-open="dlg-resonance">Open project</button>
+            </div>
+          </article>
+
+          <article class="proj proj--book reveal">
+            <div class="proj__art" aria-hidden="true">
+              <svg viewBox="0 0 200 160"><path d="M24 34c26-10 52-10 76 6v100c-24-16-50-16-76-6z" fill="#7867FF" opacity=".85"/><path d="M176 34c-26-10-52-10-76 6v100c24-16 50-16 76-6z" fill="#C9D3FF"/><path d="M118 66h40M118 82l40-8M118 98h28" stroke="#101C38" stroke-width="3" stroke-linecap="round"/><path d="M40 104l22-44 22 44z" fill="none" stroke="#EDF2FF" stroke-width="3" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="proj__body">
+              <p class="tag">Co-author · In progress</p>
+              <h3>Geometry Textbook, Grade 7</h3>
+              <p>A new textbook written by a team of authors. We're preparing a survey for students and parents to shape it.</p>
+              <button class="btn btn--ghost btn--sm" data-open="dlg-book">Open project</button>
+            </div>
+          </article>
+
+          <article class="proj proj--talk reveal">
+            <div class="proj__art" aria-hidden="true">
+              <svg viewBox="0 0 200 140"><circle cx="70" cy="70" r="44" fill="none" stroke="#5278FF" stroke-width="3"/><circle cx="130" cy="70" r="44" fill="none" stroke="#7867FF" stroke-width="3"/><circle cx="100" cy="70" r="6" fill="#EDF2FF"/></svg>
+            </div>
+            <div class="proj__body">
+              <p class="tag">Co-founder · Active since Aug 2025</p>
+              <h3>World Talk Community</h3>
+              <p>A youth-led space where teenagers discuss global issues and Kyrgyzstan's challenges in English.</p>
+              <button class="btn btn--ghost btn--sm" data-open="dlg-talk">Open project</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 ACHIEVEMENTS -->
+    <section class="chapter" id="achievements" data-name="Achievements" data-num="07">
+      <div class="wrap">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">07 — Achievements</p>
+          <h2>Signals <em>received</em></h2>
+        </header>
+        <div class="awards">
+          <article class="award award--hero reveal">
+            <div class="award__num"><span data-count="3600">3,600</span>+</div>
+            <div>
+              <p class="tag">Awarded · Sep 2025 – Mar 2026</p>
+              <h3>Best Student of B. Sarnogoyev Senior School No. 100</h3>
+              <p>Chosen as the single Best Student among 3,600+ students for academic results in olympiads, projects and competitions, and for active participation in school life.</p>
+            </div>
+          </article>
+          <article class="award reveal">
+            <p class="tag">Winner · 1st place · 2024</p>
+            <h3>MIT “Kelechek” Olympiad</h3>
+            <p>History competition among 50+ participants.</p>
+          </article>
+          <article class="award reveal">
+            <p class="tag">Winner · 1st place · 2024 &amp; 2025</p>
+            <h3>School Olympiads in History and English</h3>
+            <p>Two consecutive years, against 40–50+ participants.</p>
+          </article>
+        </div>
+        <dl class="impact reveal">
+          <div><dt>School events organized</dt><dd><span data-count="10">10</span>+</dd></div>
+          <div><dt>Event attendees in total</dt><dd><span data-count="1000">1,000</span>+</dd></div>
+          <div><dt>Volunteers brought into ECHO</dt><dd><span data-count="50">50</span>+</dd></div>
+          <div><dt>Raised for families in need</dt><dd>$<span data-count="600">600</span>+</dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap two-col">
-        <h2 class="section__title"><span class="num">01</span>About</h2>
-        <div class="prose reveal">
-          <p>I'm a senior at <strong>B.&nbsp;Sarnogoyev Senior School No.&nbsp;100</strong> in Bishkek, where I was named the Best Student of the school for 2025–2026. My main academic passions are <strong>history</strong> and <strong>English</strong>, and I've won first place in olympiads in both.</p>
-          <p>Outside class I build and lead: I'm developing <strong>Kalkan</strong>, a tool that helps people in Kyrgyzstan spot scam messages, and organizing <strong>Resonance</strong>, a physics and engineering hackathon. I serve as Deputy Minister of Education at <strong>FLA</strong>, where I started physics and chemistry clubs, and Vice President of my school, co-founded <strong>World Talk Community</strong>, and work with five volunteer organizations on fundraising, teaching, psychological support for children and AI training for teachers.</p>
-          <p>I've also completed courses in Debate, Emotional Intelligence and Public Speaking, and gained work experience through internships in digital service testing and accounting.</p>
-          <div class="goal">
-            <div class="goal__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 14 14 18 20 8"/><path d="M14 8h6v6"/></svg></div>
-            <p>Next: a business degree in Asia or the US<small>I want to learn how to turn ideas like Kalkan and Resonance into organizations that last and grow.</small></p>
+    <!-- 08 SKILLS -->
+    <section class="chapter" id="skills" data-name="Skills" data-num="08">
+      <div class="wrap">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">08 — Skills &amp; interests</p>
+          <h2>The <em>toolkit</em></h2>
+          <p class="chapter__intro">Each skill below comes from something I've actually done.</p>
+        </header>
+        <div class="skills">
+          <div class="skill reveal">
+            <h3>Leadership</h3>
+            <ul><li>Leading a 20-person sponsorship team</li><li>Organizing school events and tournaments</li><li>Starting clubs and finding teachers</li><li>Recruiting volunteers</li></ul>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AWARDS -->
-    <section class="section section--tint" id="awards">
-      <div class="wrap">
-        <h2 class="section__title"><span class="num">02</span>Honors &amp; Awards</h2>
-        <div class="cards">
-          <article class="card card--feature reveal">
-            <p class="card__meta">Sep 2025 – Mar 2026</p>
-            <h3>Best Student of School No.&nbsp;100</h3>
-            <p class="card__sub">B. Sarnogoyev Senior School No. 100 · 3,600+ students (top 0.028%)</p>
-            <p>Recognized as the single Best Student in a school of 3,600 for outstanding academic results in olympiads, projects and competitions, and for active participation in school life.</p>
-          </article>
-          <article class="card reveal">
-            <p class="card__meta">2024</p>
-            <h3>1st place, MIT “Kelechek” Olympiad</h3>
-            <p class="card__sub">History · 50+ participants</p>
-            <p>Won the history competition through strong subject knowledge, critical thinking and clear presentation of complex historical ideas.</p>
-          </article>
-          <article class="card reveal">
-            <p class="card__meta">2024 – 2025</p>
-            <h3>1st place, School Olympiads</h3>
-            <p class="card__sub">History &amp; English · 40–50+ participants</p>
-            <p>First place two years in a row in both History and English, showing consistent results under competitive conditions.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="wrap">
-        <h2 class="section__title"><span class="num">03</span>Projects</h2>
-        <div class="projects">
-          <article class="project project--kalkan reveal">
-            <div class="project__visual" aria-hidden="true">
-              <svg viewBox="0 0 200 200"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3a6b"/><stop offset="1" stop-color="#052d54"/></linearGradient></defs><path d="M100 18c22 13 45 18 70 18v64c0 47-32 78-70 95-38-17-70-48-70-95V36c25 0 48-5 70-18z" fill="url(#kg)" stroke="#eeb44b" stroke-width="5"/><circle cx="100" cy="100" r="22" fill="#e4572e" stroke="#eeb44b" stroke-width="4"/><path d="M95 80v40M105 80v40M80 95h40M80 105h40" stroke="#eeb44b" stroke-width="3"/></svg>
-            </div>
-            <div class="project__body">
-              <p class="project__tag">In development · Founder</p>
-              <h3>Kalkan</h3>
-              <p class="project__lead">Check before you send.</p>
-              <p>An anti-fraud tool for Kyrgyzstan in Kyrgyz, Russian and English. You paste a suspicious message, link or screenshot, and Kalkan shows which pressure tricks a scammer is using (fear, urgency, secrecy, asking for a code) and what to do next. Planned as a website and a Telegram bot.</p>
-              <div class="demo" data-demo>
-                <p class="demo__label">Try the idea: tap a message</p>
-                <div class="demo__msgs">
-                  <button type="button" data-msg="This is your bank's security team. Money is being stolen from your card right now. Read me the code from the SMS and don't tell anyone.">“Bank security” call</button>
-                  <button type="button" data-msg="Hi, I sent you 5,000 som by mistake. Return it to this number right now or I'll go to the police.">Mistaken transfer</button>
-                  <button type="button" data-msg="Mum, I'll be home by seven, want me to grab some bread?">Ordinary SMS</button>
-                </div>
-                <div class="demo__out" aria-live="polite"></div>
-              </div>
-            </div>
-          </article>
-          <article class="project project--resonance reveal">
-            <div class="project__visual" aria-hidden="true">
-              <svg viewBox="0 0 200 200" class="wave"><path d="M10 100 Q 35 40 60 100 T 110 100 T 160 100 T 210 100" fill="none" stroke="#c8763d" stroke-width="5" stroke-linecap="round"/><path d="M10 100 Q 35 150 60 100 T 110 100 T 160 100 T 210 100" fill="none" stroke="#f4efe6" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="100" r="70" fill="none" stroke="#f4efe6" stroke-opacity=".18" stroke-width="2"/></svg>
-            </div>
-            <div class="project__body">
-              <p class="project__tag">Upcoming · Feb–Mar 2027 · Organizer</p>
-              <h3>Resonance Hackathon</h3>
-              <p class="project__lead">Physics and engineering in one day.</p>
-              <p>A one-day offline hackathon where school teams solve real engineering problems and back them up with physics: a footbridge load, a rooftop solar station, heat loss in a classroom, gym lighting, earthquake protection. Teams defend their solutions in front of a jury.</p>
-              <ul class="facts">
-                <li><b>44</b><span>students</span></li>
-                <li><b>11</b><span>teams of 4</span></li>
-                <li><b>10</b><span>organizers, mentors &amp; jury</span></li>
-                <li><b>1</b><span>day, 09:00–17:15</span></li>
-              </ul>
-            </div>
-          </article>
-          <article class="project project--book reveal">
-            <div class="project__visual" aria-hidden="true">
-              <svg viewBox="0 0 200 200"><path d="M30 50c25-10 50-10 70 4v110c-20-14-45-14-70-4z" fill="#f2c46d" opacity=".9"/><path d="M170 50c-25-10-50-10-70 4v110c20-14 45-14 70-4z" fill="#ffe3a6"/><path d="M118 80l32 0M118 96l32-8M118 112l22 0" stroke="#7a5420" stroke-width="3" stroke-linecap="round"/><path d="M45 120l20-40 20 40z" fill="none" stroke="#7a5420" stroke-width="3" stroke-linejoin="round"/><circle cx="65" cy="80" r="3" fill="#7a5420"/></svg>
-            </div>
-            <div class="project__body">
-              <p class="project__tag">In progress · Co-author</p>
-              <h3>Geometry Textbook, Grade 7</h3>
-              <p class="project__lead">A new textbook, written with students in mind.</p>
-              <p>I'm one of the authors of a new geometry textbook for 7th grade. To shape it, our team is preparing a survey for students and parents: would problems set in Kyrgyzstan, a Russian–Kyrgyz glossary of terms or QR codes linking to video explanations help them learn?</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- LEADERSHIP -->
-    <section class="section section--tint" id="leadership">
-      <div class="wrap">
-        <h2 class="section__title"><span class="num">04</span>Leadership</h2>
-        <div class="timeline">
-          <article class="item reveal">
-            <div class="item__head">
-              <h3>Deputy Minister of Education</h3>
-              <p class="item__org">FLA</p>
-              <p class="item__date">Present</p>
-            </div>
-            <div class="item__body">
-              <ul>
-                <li>Launched <strong>physics and chemistry clubs</strong> and found their teachers; the clubs now run with <strong>10+ students</strong>.</li>
-                <li>Run the opportunities feed in the FLA Telegram group: international programs, competitions and olympiads, each with checked deadlines, costs and official links.</li>
-                <li>Took part in creating every poster of the ministry, from idea and design to printing and putting them up around the academy.</li>
-                <li>Designed a branded QR code and invitation posters that grew the academy's Telegram group.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="item reveal">
-            <div class="item__head">
-              <h3>Vice President</h3>
-              <p class="item__org">B. Sarnogoyev Senior School No. 100</p>
-              <p class="item__date">Nov 2024 – Present</p>
-            </div>
-            <div class="item__body">
-              <p>Oversee student activities and administrative coordination for the school.</p>
-              <ul>
-                <li>Helped organize <strong>10+ school events</strong> with over <strong>1,000 attendees</strong> in total.</li>
-                <li>Created initiatives supporting orphanages and homes for the elderly.</li>
-                <li>Manage reports and day-to-day student life.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="item reveal">
-            <div class="item__head">
-              <h3>Co-founder</h3>
-              <p class="item__org">World Talk Community</p>
-              <p class="item__date">Aug 2025 – Present</p>
-            </div>
-            <div class="item__body">
-              <p>A youth-led discussion community where teenagers talk in English about global issues and the key challenges facing Kyrgyzstan.</p>
-              <ul>
-                <li>Organize and moderate discussion sessions that look at each problem from several viewpoints and weigh possible solutions.</li>
-                <li>Build critical thinking, public speaking and cross-cultural communication among members.</li>
-                <li>Next: grow the community, host larger events and run hackathons on real-world problems.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- VOLUNTEERING -->
-    <section class="section section--dark" id="volunteering">
-      <div class="wrap">
-        <h2 class="section__title"><span class="num">05</span>Volunteering</h2>
-        <div class="vgrid">
-          <article class="vcard reveal">
-            <p class="vcard__role">Coordinator</p>
-            <h3>Light Bringers</h3>
-            <p class="vcard__date">Oct 2025 – Present</p>
-            <p>Lead a 20-person sponsorship team at one of Kyrgyzstan's best-known volunteer organizations (300+ active members). Raised $100+ toward the organization's $1,000+ total and helped run events with 100+ attendees.</p>
-          </article>
-          <article class="vcard reveal">
-            <p class="vcard__role">Concept Developer</p>
-            <h3>Next Generation</h3>
-            <p class="vcard__date">Dec 2025 – Present</p>
-            <p>A community of 2,000+ volunteers that gives all event proceeds to low-income families. Organize gaming tournaments and football, basketball and volleyball competitions that raised $500+.</p>
-          </article>
-          <article class="vcard reveal">
-            <p class="vcard__role">Curator</p>
-            <h3>ECHO</h3>
-            <p class="vcard__date">Nov 2025 – Present</p>
-            <p>Curate a project providing psychological support to children. Brought in 50+ volunteers, including from other countries; the project has been covered in the news.</p>
-          </article>
-          <article class="vcard reveal">
-            <p class="vcard__role">Instructor</p>
-            <h3>Brightful Education</h3>
-            <p class="vcard__date">Nov 2025 – Present</p>
-            <p>Teach world history online to children from underprivileged families: 10+ lessons so far. The organization won the UNICEF Youth Forum 2025 among 90 participants.</p>
-          </article>
-          <article class="vcard reveal">
-            <p class="vcard__role">Speaker</p>
-            <h3>AI4Teachers</h3>
-            <p class="vcard__date">Nov 2025 – Present</p>
-            <p>Run seminars for school teachers on using AI to improve lessons and save time. Delivered 5+ seminars across different schools.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="wrap">
-        <h2 class="section__title"><span class="num">06</span>Internships</h2>
-        <div class="timeline">
-          <article class="item reveal">
-            <div class="item__head">
-              <h3>Digital Services Tester</h3>
-              <p class="item__org">MAERE CORP LLC</p>
-              <p class="item__date">Jun – Aug 2025</p>
-            </div>
-            <div class="item__body">
-              <p>Internship at an international company with branches across several countries, including Western Europe.</p>
-              <ul>
-                <li>Tested digital platforms for functionality, usability and overall quality.</li>
-                <li>Worked with international cross-functional teams to find and fix technical issues.</li>
-                <li>Learned agile workflows and professional project management practices.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="item reveal">
-            <div class="item__head">
-              <h3>Accounting Intern</h3>
-              <p class="item__org">Finance Stab</p>
-              <p class="item__date">2026</p>
-            </div>
-            <div class="item__body">
-              <ul>
-                <li>Handled inventory and material write-offs in 1C:Accounting.</li>
-                <li>Prepared and issued electronic invoices.</li>
-                <li>Filed and organized documents and completed tasks for the accounting team.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <div class="skills reveal">
-          <div>
-            <h3>Courses</h3>
-            <ul class="tags"><li>Debate</li><li>Emotional Intelligence</li><li>Public Speaking</li></ul>
+          <div class="skill reveal">
+            <h3>Communication</h3>
+            <ul><li>Public speaking and debate</li><li>Moderating discussions in English</li><li>Teaching online lessons</li><li>Running seminars for teachers</li></ul>
           </div>
-          <div>
+          <div class="skill reveal">
+            <h3>Business</h3>
+            <ul><li>Fundraising and sponsorship</li><li>Accounting basics in 1C</li><li>Electronic invoicing</li><li>Partnership proposals</li></ul>
+          </div>
+          <div class="skill reveal">
+            <h3>Technology</h3>
+            <ul><li>Testing digital platforms</li><li>Using AI tools for teaching and work</li><li>Building Kalkan</li><li>Poster and QR design</li></ul>
+          </div>
+          <div class="skill reveal">
             <h3>Languages</h3>
-            <ul class="langs">
-              <li><span>Kyrgyz</span><span class="bar"><i style="--w:100%"></i></span><em>Fluent</em></li>
-              <li><span>Russian</span><span class="bar"><i style="--w:100%"></i></span><em>Fluent</em></li>
-              <li><span>English</span><span class="bar"><i style="--w:85%"></i></span><em>Advanced</em></li>
-            </ul>
+            <ul class="langs"><li><span>Kyrgyz</span><em>Fluent</em></li><li><span>Russian</span><em>Fluent</em></li><li><span>English</span><em>Advanced</em></li></ul>
+          </div>
+          <div class="skill reveal">
+            <h3>Interests</h3>
+            <ul class="chips"><li>Technology</li><li>Business</li><li>Entrepreneurship</li><li>Finance</li><li>History</li><li>Global issues</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section section--tint" id="contact">
-      <div class="wrap contact">
-        <h2>Let's work together</h2>
-        <p>Applying to universities in Asia and the US to study business. Open to programs, internships, partnerships and speaking opportunities.</p>
-        <div class="contact__links">
-          <a class="btn btn--primary" href="https://github.com/akylbekovmiras11" target="_blank" rel="noopener">GitHub</a>
+    <!-- VISION -->
+    <section class="chapter vision" id="vision" data-name="Vision" data-num="—">
+      <div class="wrap">
+        <div class="vision__text">
+          <p class="chapter__num reveal">Future vision</p>
+          <h2 class="reveal">The next horizon</h2>
+          <p class="vision__lead reveal">I want to study business in an international environment, among people who see the world differently from me.</p>
+          <p class="reveal">Then I want to keep building: projects like Kalkan and Resonance that start small, solve a real problem and grow into something that lasts. And one day bring what I've learned back home, to Kyrgyzstan.</p>
+          <p class="vision__note reveal">These are ambitions, not promises. That's what makes them worth exploring.</p>
         </div>
       </div>
+    </section>
+
+    <!-- 09 CONTACT -->
+    <section class="chapter contact" id="contact" data-name="Contact" data-num="09">
+      <div class="wrap">
+        <p class="chapter__num reveal">09 — Contact</p>
+        <h2 class="reveal">Send a <em>signal</em></h2>
+        <p class="contact__lead reveal">Open to programs, internships, partnerships and speaking opportunities.</p>
+        <div class="contact__links reveal">
+          <a class="btn btn--primary magnetic" href="https://github.com/akylbekovmiras11" target="_blank" rel="noopener">GitHub
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Miras Akylbekov</span>
+        <span>Interstellar · Beyond the horizon</span>
+        <a href="#home">Back to the start ↑</a>
+      </footer>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">© <span id="year">2026</span> Miras Akylbekov · Bishkek, Kyrgyzstan</div>
-  </footer>
+  <!-- Project detail dialogs -->
+  <dialog class="dlg" id="dlg-kalkan" aria-labelledby="dlg-kalkan-t">
+    <div class="dlg__inner">
+      <button class="dlg__close" data-close aria-label="Close">×</button>
+      <p class="tag">Founder · In development</p>
+      <h2 id="dlg-kalkan-t">Kalkan</h2>
+      <p class="dlg__lead">Check before you send.</p>
+      <p>Scammers in Kyrgyzstan pull the same four levers: fear, urgency, secrecy and a request for a code. Kalkan takes a message, link, screenshot or file apart into those layers, gives a risk level and clear next steps. It's designed in Kyrgyz, Russian and English, as a website and a Telegram bot.</p>
+      <div class="demo" data-demo>
+        <p class="demo__label">Try the idea: tap a message</p>
+        <div class="demo__msgs">
+          <button type="button" data-msg="This is your bank's security team. Money is being stolen from your card right now. Read me the code from the SMS and don't tell anyone.">“Bank security” call</button>
+          <button type="button" data-msg="Hi, I sent you 5,000 som by mistake. Return it to this number right now or I'll go to the police.">Mistaken transfer</button>
+          <button type="button" data-msg="Mum, I'll be home by seven, want me to grab some bread?">Ordinary SMS</button>
+        </div>
+        <div class="demo__out" aria-live="polite"></div>
+        <p class="demo__note">Demo with simple rules, for illustration.</p>
+      </div>
+    </div>
+  </dialog>
 
-  <script src="script.js"></script>
-  <script src="assets/scene.min.js" defer></script>
+  <dialog class="dlg" id="dlg-resonance" aria-labelledby="dlg-resonance-t">
+    <div class="dlg__inner">
+      <button class="dlg__close" data-close aria-label="Close">×</button>
+      <p class="tag">Organizer · Planned for Feb–Mar 2027</p>
+      <h2 id="dlg-resonance-t">Resonance Hackathon</h2>
+      <p class="dlg__lead">Physics and engineering in one day.</p>
+      <p>Not an olympiad with ready answers, but project work: teams find an idea, prove it with the laws of physics and defend it in 4 minutes plus 3 minutes of questions. Example cases include a footbridge's load, a rooftop solar station, classroom heat loss, gym lighting and earthquake protection.</p>
+      <dl class="dlg__facts">
+        <div><dt>Students</dt><dd>44</dd></div>
+        <div><dt>Teams of 4</dt><dd>11</dd></div>
+        <div><dt>Organizers, mentors &amp; jury</dt><dd>10</dd></div>
+        <div><dt>Schedule</dt><dd>09:00–17:15</dd></div>
+      </dl>
+      <p class="dlg__muted">Status: in preparation. The exact date is still being agreed with the host venue.</p>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-book" aria-labelledby="dlg-book-t">
+    <div class="dlg__inner">
+      <button class="dlg__close" data-close aria-label="Close">×</button>
+      <p class="tag">Co-author · In progress</p>
+      <h2 id="dlg-book-t">Geometry Textbook, Grade 7</h2>
+      <p>I'm one of the authors of a new geometry textbook for 7th grade. To shape it, our team is preparing a survey for students and parents: would problems set in Kyrgyzstan, a Russian–Kyrgyz glossary of terms or QR codes linking to video explanations help them learn?</p>
+      <p class="dlg__muted">Status: being written.</p>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-talk" aria-labelledby="dlg-talk-t">
+    <div class="dlg__inner">
+      <button class="dlg__close" data-close aria-label="Close">×</button>
+      <p class="tag">Co-founder · Aug 2025 – now</p>
+      <h2 id="dlg-talk-t">World Talk Community</h2>
+      <p>A youth-led discussion initiative where teenagers talk about global issues and the key challenges facing Kyrgyzstan. I organize and moderate English-language sessions where each problem is looked at from several viewpoints, with possible solutions and their trade-offs.</p>
+      <p class="dlg__muted">Planned next: a larger community, bigger events and hackathons on real-world problems.</p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="assets/universe.min.js" defer></script>
 </body>
 </html>

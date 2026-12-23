@@ -1,8 +1,12 @@
-# Miras Akylbekov — portfolio
+# INTERSTELLAR — Miras Akylbekov
 
-Static site, hosted on GitHub Pages. No build step is needed to serve it.
+Personal portfolio site. Static files, served by GitHub Pages; no build step is needed to host it.
 
-- `index.html`, `style.css`, `script.js` — the page
-- `src/scene.js` — the interactive 3D globe (three.js)
-- `assets/scene.min.js` — bundled scene, rebuild after editing `src/scene.js`:
-  `npx esbuild src/scene.js --bundle --minify --format=iife --target=es2019 --outfile=assets/scene.min.js` (needs `npm i three esbuild`)
+- `index.html` — content of all chapters
+- `css/style.css` — design system and layout
+- `js/main.js` — loader, menu, chapter tracking, reveals, counters, project dialogs, Kalkan demo
+- `src/universe.js`, `src/entry.js` — the three.js universe (planets, stars, nebulae, camera per chapter)
+- `assets/universe.min.js` — bundled universe. Rebuild after editing `src/`:
+  `npm i three esbuild && npx esbuild src/entry.js --bundle --minify --format=iife --target=es2019 --outfile=assets/universe.min.js`
+
+Without WebGL the page falls back to a static sky; with "reduce motion" turned on, animation stops.
