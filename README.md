@@ -1,8 +1,7 @@
 # INTERSTELLAR — Miras Akylbekov
 
 Personal portfolio site. Static files, served by GitHub Pages; no build step is needed to host it.
-
-- `index.html` (English) and `ru/index.html` (Russian; edit both when content changes)
+- `index.html` (English) and `ru/index.html` (Russian) — content of all chapters; edit both when content changes
 - was: `index.html` — content of all chapters
 - `css/style.css` — design system and layout
 - `js/main.js` — loader, menu, chapter tracking, reveals, counters, project dialogs, Kalkan demo
