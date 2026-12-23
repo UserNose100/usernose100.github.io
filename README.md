@@ -2,7 +2,8 @@
 
 Personal portfolio site. Static files, served by GitHub Pages; no build step is needed to host it.
 
-- `index.html` — content of all chapters
+- `index.html` (English) and `ru/index.html` (Russian; edit both when content changes)
+- was: `index.html` — content of all chapters
 - `css/style.css` — design system and layout
 - `js/main.js` — loader, menu, chapter tracking, reveals, counters, project dialogs, Kalkan demo
 - `src/universe.js`, `src/entry.js` — the three.js universe (planets, stars, nebulae, camera per chapter)

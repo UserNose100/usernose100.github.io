@@ -25,13 +25,14 @@
 
   /* ---------- menu ---------- */
   var menuBtn = document.getElementById('menuBtn');
+  var RU = document.documentElement.lang === 'ru';
   var menu = document.getElementById('menu');
   var menuLabel = menuBtn.querySelector('.menu-btn__label');
   function openMenu() {
     menu.hidden = false;
     requestAnimationFrame(function () { menu.classList.add('is-open'); });
     menuBtn.setAttribute('aria-expanded', 'true');
-    menuLabel.textContent = 'Close';
+    menuLabel.textContent = RU ? 'Закрыть' : 'Close';
     document.body.classList.add('menu-open');
     var first = menu.querySelector('a');
     if (first) first.focus();
@@ -39,7 +40,7 @@
   function closeMenu(returnFocus) {
     menu.classList.remove('is-open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuLabel.textContent = 'Menu';
+    menuLabel.textContent = RU ? 'Меню' : 'Menu';
     document.body.classList.remove('menu-open');
     setTimeout(function () { if (menuBtn.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, reduce ? 0 : 400);
     if (returnFocus) menuBtn.focus();
@@ -108,11 +109,11 @@
   var counters = document.querySelectorAll('[data-count]');
   function runCount(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
-    if (reduce) { el.textContent = target.toLocaleString('en-US'); return; }
+    if (reduce) { el.textContent = target.toLocaleString(RU ? 'ru-RU' : 'en-US'); return; }
     var start = performance.now(), dur = 1600;
     (function step(now) {
       var p = Math.min((now - start) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString('en-US');
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString(RU ? 'ru-RU' : 'en-US');
       if (p < 1) requestAnimationFrame(step);
     })(start);
   }
@@ -159,10 +160,10 @@
 
   /* ---------- Kalkan demo ---------- */
   var LEVERS = [
-    { n: 'Fear', re: /stolen|steal|block|police|fine|arrest/i },
-    { n: 'Urgency', re: /right now|immediately|urgent|hurry/i },
-    { n: 'Secrecy', re: /don.?t tell|secret|no one/i },
-    { n: 'Asks for a code', re: /code|digits|password|pin/i }
+    { n: RU ? 'Страх' : 'Fear', re: /stolen|steal|block|police|fine|arrest|списыва|украд|блок|полици|штраф|арест/i },
+    { n: RU ? 'Срочность' : 'Urgency', re: /right now|immediately|urgent|hurry|прямо сейчас|срочно|немедленно/i },
+    { n: RU ? 'Секретность' : 'Secrecy', re: /don.?t tell|secret|no one|никому|секрет/i },
+    { n: RU ? 'Просит код' : 'Asks for a code', re: /code|digits|password|pin|код|пароль|цифр/i }
   ];
   document.querySelectorAll('[data-demo]').forEach(function (box) {
     var out = box.querySelector('.demo__out');
@@ -175,9 +176,9 @@
         var hits = LEVERS.map(function (l) { return l.re.test(msg); });
         var n = hits.filter(Boolean).length;
         var lvl = (hits[3] && n >= 2) || n >= 3
-          ? { t: 'High risk', c: '#ff8a66', bg: 'rgba(228,87,46,.18)' }
-          : n >= 1 ? { t: 'Some warning signs', c: '#eeb44b', bg: 'rgba(238,180,75,.16)' }
-          : { t: 'Looks ordinary', c: '#4fc38a', bg: 'rgba(79,195,138,.14)' };
+          ? { t: RU ? 'Высокий риск' : 'High risk', c: '#ff8a66', bg: 'rgba(228,87,46,.18)' }
+          : n >= 1 ? { t: RU ? 'Есть тревожные признаки' : 'Some warning signs', c: '#eeb44b', bg: 'rgba(238,180,75,.16)' }
+          : { t: RU ? 'Похоже на обычное' : 'Looks ordinary', c: '#4fc38a', bg: 'rgba(79,195,138,.14)' };
         out.innerHTML = '';
         var q = document.createElement('p'); q.className = 'demo__quote'; q.textContent = '“' + msg + '”';
         var badge = document.createElement('span'); badge.className = 'demo__badge'; badge.textContent = lvl.t;
